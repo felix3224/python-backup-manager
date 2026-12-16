@@ -10,6 +10,7 @@ O nome do arquivo inclui a data e a hora em que foi criado, por exemplo: `backup
 2. No terminal, na pasta principal do projeto, execute:
 
    ```powershell
+   cd scripts-backup-log
    python scripts\backup_script.py
    ```
 
