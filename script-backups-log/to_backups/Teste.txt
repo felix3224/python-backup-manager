@@ -1,0 +1,4 @@
+Dados fictícios para teste:
+usuario=teste
+senha=1234
+status=ok
