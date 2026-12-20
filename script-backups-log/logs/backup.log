@@ -1,0 +1,11 @@
+2026-12-19 22:32:53,995 | INFO | Iniciando rotina de backup.
+2026-12-19 22:32:53,996 | ERROR | Falha durante a rotina de backup: A pasta de origem não existe: C:\Users\bot\Desktop\python-backup-script-improved\script-backups-log\to_backup
+Traceback (most recent call last):
+  File "c:\Users\bot\Desktop\backup-script\script-backups-log\scripts\backup_script.py", line 91, in main
+    backup_path = create_backup()
+  File "c:\Users\bot\Desktop\backup-script\script-backups-log\scripts\backup_script.py", line 61, in create_backup
+    raise FileNotFoundError(f"A pasta de origem não existe: {SOURCE_DIR}")
+FileNotFoundError: A pasta de origem não existe: C:\Users\bot\Desktop\backup-script\script-backups-log\to_backup
+2026-12-19 22:35:35,803 | INFO | Iniciando rotina de backup.
+2026-12-19 22:35:35,815 | INFO | Backup criado com sucesso: backup_20261219_223535.zip
+2026-12-19 22:35:35,816 | INFO | Rotina de backup finalizada.
