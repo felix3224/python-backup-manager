@@ -13,7 +13,7 @@ Script simples em Python para criar backups compactados (`.zip`) de uma pasta. E
 ## Estrutura
 
 ```text
-python-backup-script-improved/
+python-backup-manager/
 ├── backups/             # Arquivos ZIP guardados aqui
 ├── logs/                # Histórico da execução do script
 ├── scripts/
@@ -23,7 +23,7 @@ python-backup-script-improved/
 └── README.md
 ```
 
-As pastas `backups/`, `logs/` e `to_backup/` são criadas quando necessário, mas o conteúdo local delas não deve ser enviado ao Git.
+As pastas `backups/` e `logs/` são criadas caso não existam, mas o script não cria `to_backup/`. Você deve criá-la manualmente e colocar arquivos dentro dela.
 
 ## Como executar
 
@@ -32,29 +32,20 @@ Abra o terminal na pasta raiz do projeto.
 ### Windows (PowerShell)
 
 ```powershell
-python scripts/backup.py
+python scripts/backup_script.py
 ```
 
 ### Linux / macOS
 
 ```bash
-python3 scripts/backup.py
+python3 scripts/backup_script.py
 ```
 
 Coloque primeiro algum arquivo dentro de `to_backup/`. Se a pasta estiver vazia, o script registra uma falha e não cria um ZIP vazio.
 
-## Teste rápido no Windows
-
-```powershell
-"Meu primeiro arquivo" | Set-Content to_backup\teste.txt
-python scripts/backup.py
-Get-ChildItem backups
-Get-Content logs\backup.log
-```
-
 ## Configurar a retenção
 
-No início de `scripts/backup.py`, altere:
+No início de `scripts/backup_script.py`, altere:
 
 ```python
 MAX_BACKUPS = 7
@@ -71,13 +62,3 @@ Cada registro contém data/hora, nível (`INFO`, `ERROR` etc.) e mensagem. O log
 - Houve erro ao acessar a pasta?
 - Quais backups antigos foram removidos?
 
-## Cuidados importantes
-
-- Este projeto é didático. Um backup salvo no mesmo disco da origem não protege contra falha física desse disco.
-- Não coloque senhas, chaves, documentos pessoais ou dados confidenciais em um repositório público.
-- Para uso real, considere uma cópia em outro disco ou armazenamento remoto, controle de acesso e testes periódicos de restauração.
-- A retenção considera somente arquivos com o padrão `backup_*.zip` dentro de `backups/`.
-
-## Conceitos de Python praticados
-
-`pathlib` para caminhos e diretórios; `logging` para registrar eventos; `try/except` para tratar erros; `shutil.make_archive()` para compactar; `datetime` para gerar nomes com data/hora; `Path.unlink()` para remover backups antigos.
