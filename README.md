@@ -17,9 +17,8 @@ python-backup-manager/
 ├── backups/             # Arquivos ZIP guardados aqui
 ├── logs/                # Histórico da execução do script
 ├── scripts/
-│   └── backup.py        # Script principal
+│   └── backup_script.py # Script principal
 ├── to_backup/           # Coloque aqui os arquivos que deseja compactar e salvar
-├── .gitignore
 └── README.md
 ```
 
